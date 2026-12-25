@@ -1,53 +1,187 @@
 :root {
+  /* Core Brand Tokens (preserved) */
   --primary-color: #9EBEF1;
   --secondary-color: #2d41a7;
-  --gray-color: #dddddd;
+  --secondary-hover: #233387;
+  --gray-color: #e5e9f0;
   --white-color: #ffffff;
   --black-color: #000000;
-  
-  /* Additional tokens mapped from component redesigns */
+
   --bg-color: #b9d3f6;
-  --accent-color: #587fb8;
-  --text-dark: #222222;
+  --accent-color: #3f69a3;
+  --accent-hover: #325587;
+  --text-dark: #1a2233;
+  --text-secondary: #475569;
+  --text-muted: #5c6b80;
+  --surface-color: #ffffff;
+  --surface-muted: #f4f6fa;
+  --border-subtle: #e2e8f0;
+  --border-input: #94a3b8;
   --container-max: 1200px;
+
+  /* Shadows & Radii */
+  --shadow-sm: 0 2px 6px rgba(26, 34, 51, 0.06);
+  --shadow-md: 0 8px 24px rgba(26, 34, 51, 0.08);
+  --shadow-lg: 0 12px 32px rgba(26, 34, 51, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Notes Accent Tokens (warm amber, WCAG AA safe) */
+  --note-primary-bg: #f5be2e;
+  --note-primary-hover: #e5ad1d;
+  --note-primary-text: #2a2000;
+  --note-switch-bg: #fef3dc;
+  --note-switch-text: #8c4b00;
+  --note-switch-border: #e5b94c;
+
+  /* Tasks Accent Tokens */
+  --task-switch-bg: #e8efff;
+  --task-switch-text: #224799;
+  --task-switch-border: #8aa8e6;
+
+  /* Semantic Status Tokens — Notes Read State (consistent across all views) */
+  --status-unread-bg: #fdecef;
+  --status-unread-text: #b4233c;
+  --status-unread-border: #f5c2cc;
+  --status-unread-accent: #d93854;
+
+  --status-reading-bg: #fff0e6;
+  --status-reading-text: #a63f0b;
+  --status-reading-border: #f6cbb0;
+  --status-reading-accent: #dd6b20;
+
+  --status-read-bg: #e7f7ee;
+  --status-read-text: #166534;
+  --status-read-border: #b7e4c7;
+  --status-read-accent: #1f8a4c;
+
+  /* Semantic Status Tokens — Tasks */
+  --status-active-bg: var(--status-read-bg);
+  --status-active-text: var(--status-read-text);
+  --status-active-border: var(--status-read-border);
+
+  --status-inactive-bg: var(--status-unread-bg);
+  --status-inactive-text: var(--status-unread-text);
+  --status-inactive-border: var(--status-unread-border);
+
+  /* Semantic Priority Tokens (distinct from read/task status) */
+  --priority-high-bg: #ecebff;
+  --priority-high-text: #3730a3;
+  --priority-high-border: #c7c5f8;
+
+  --priority-med-bg: #fcf6e3;
+  --priority-med-text: #7e5a00;
+  --priority-med-border: #ebd8a0;
+
+  --priority-low-bg: #f1f5f9;
+  --priority-low-text: #475569;
+  --priority-low-border: #cbd5e1;
+
+  /* Future Feature Token */
+  --status-interconnected-bg: #fbeaf7;
+  --status-interconnected-text: #9d177d;
+  --status-interconnected-border: #f0c0e5;
+
+  /* Action Button Tokens */
+  --action-edit-bg: #eef2ff;
+  --action-edit-text: #2d41a7;
+  --action-edit-border: #b9c8f0;
+  --action-edit-hover: #dfe7ff;
+
+  --action-delete-bg: #fdecef;
+  --action-delete-text: #b4233c;
+  --action-delete-border: #f5c2cc;
+  --action-delete-hover: #fad8df;
+
+  --action-view-bg: #fef6e0;
+  --action-view-text: #854d0e;
+  --action-view-border: #e5c76b;
+  --action-view-hover: #fceec7;
+
+  /* Dark mode placeholder: structured tokens allow straightforward theme overrides */
+  --focus-ring: #1d4ed8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root.theme-auto {
+    --surface-color: #162033;
+    --surface-muted: #1e2b42;
+    --text-dark: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-subtle: #2e3d57;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--primary-color);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-dark);
+  font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   padding: 20px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 12px;
+  }
+}
+
+/* Consistent keyboard focus ring */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 .container {
   max-width: 80rem;
+  width: 100%;
   margin-inline: auto;
   padding-inline: 1rem;
 }
 
-html
-{
-  scroll-behavior: smooth;
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 0.25rem;
+  }
 }
 
 .btn {
-  border-radius: 8px;
-  height: 38px;
-  padding-inline: 9px;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0em;
-  text-align: left;
+  border-radius: var(--radius-sm);
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: center;
   cursor: pointer;
   text-decoration: none;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn.primary {
-  background-color: var(--primary-color);
+  background-color: var(--secondary-color);
   color: var(--white-color);
+}
+
+.btn.primary:hover {
+  background-color: var(--secondary-hover);
 }
 
 .btn.secondary {
@@ -55,19 +189,156 @@ html
   color: var(--white-color);
 }
 
+.btn.secondary:hover {
+  background-color: var(--secondary-hover);
+}
+
 .btn.gray {
   background-color: var(--gray-color);
-  color: var(--black-color);
+  color: var(--text-dark);
 }
 
-.close-btn {
-  width: 14px;
-  height: 14px;
+.btn.gray:hover {
+  background-color: #d8dee8;
 }
 
+/* Consistent Lucide icon helper alignment */
+.icon {
+  flex-shrink: 0;
+}
 
+/* Shared Semantic Chip / Badge Classes */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 10px;
+  min-height: 30px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.chip:hover {
+  filter: brightness(0.96);
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* Note Read Status */
+.Unread {
+  background-color: var(--status-unread-bg);
+  color: var(--status-unread-text);
+  border-color: var(--status-unread-border);
+}
+
+.Reading {
+  background-color: var(--status-reading-bg);
+  color: var(--status-reading-text);
+  border-color: var(--status-reading-border);
+}
+
+.Read {
+  background-color: var(--status-read-bg);
+  color: var(--status-read-text);
+  border-color: var(--status-read-border);
+}
+
+/* Task Status */
+.Active {
+  background-color: var(--status-active-bg);
+  color: var(--status-active-text);
+  border-color: var(--status-active-border);
+}
+
+.Inactive {
+  background-color: var(--status-inactive-bg);
+  color: var(--status-inactive-text);
+  border-color: var(--status-inactive-border);
+}
+
+/* Priority Status */
+.High-priority {
+  background-color: var(--priority-high-bg);
+  color: var(--priority-high-text);
+  border-color: var(--priority-high-border);
+}
+
+.Med-priority {
+  background-color: var(--priority-med-bg);
+  color: var(--priority-med-text);
+  border-color: var(--priority-med-border);
+}
+
+.Low-priority {
+  background-color: var(--priority-low-bg);
+  color: var(--priority-low-text);
+  border-color: var(--priority-low-border);
+}
+
+/* Shared Card Action Buttons */
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.action-btn:active {
+  transform: scale(0.97);
+}
+
+.Delete-btn {
+  background-color: var(--action-delete-bg);
+  color: var(--action-delete-text);
+  border-color: var(--action-delete-border);
+}
+
+.Delete-btn:hover {
+  background-color: var(--action-delete-hover);
+}
+
+.Edit-btn {
+  background-color: var(--action-edit-bg);
+  color: var(--action-edit-text);
+  border-color: var(--action-edit-border);
+}
+
+.Edit-btn:hover {
+  background-color: var(--action-edit-hover);
+}
+
+.View-btn {
+  background-color: var(--action-view-bg);
+  color: var(--action-view-text);
+  border-color: var(--action-view-border);
+}
+
+.View-btn:hover {
+  background-color: var(--action-view-hover);
+}
 
 .badge.selected {
-  background-color: #E42C5F;
+  background-color: var(--secondary-color);
   color: var(--white-color);
+  border-color: var(--secondary-color);
 }
