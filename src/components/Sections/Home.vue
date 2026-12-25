@@ -1,4 +1,6 @@
 <script setup>
+import { RouterLink } from 'vue-router';
+import { ArrowRight } from 'lucide-vue-next';
 import TaskCard from '@/components/Tasks/TaskCard.vue';
 import NoteCard from '../NoteCard.vue';
 
@@ -13,12 +15,12 @@ const mockTask = {
 </script>
 
 <template>
-  <section class="home">
+  <section id="Home" class="home">
     <div class="home__container">
       <aside class="home__left">
         <h1 class="home__title">
-          Level Up<br />
-          <span class="home__with">With</span><br />
+          Level Up
+          <span class="home__with">With</span>
           <span class="home__brand">TaskPlus</span>
         </h1>
 
@@ -26,215 +28,216 @@ const mockTask = {
 
         <p class="home__note">No Signup / Login — straight to work</p>
 
-        <RouterLink to="/forward" class="btn btn--primary" rel="nofollow">Try It Now </RouterLink>
+        <RouterLink to="/forward" class="btn cta-btn">
+          <span>Try It Now</span>
+          <ArrowRight :size="18" :stroke-width="2.2" class="icon" aria-hidden="true" />
+        </RouterLink>
       </aside>
 
       <figure class="home__right">
-        <section class="hero">
-          <!-- Top -->
+        <div class="hero">
           <div class="hero-row hero-row-top">
             <NoteCard class="hero-card" />
-
             <div class="hero-text hero-text-right">
-              make<br />
-              a Note
+              make<br />a Note
             </div>
           </div>
 
-          <!-- Arrow -->
-          <img class="hero-arrow" src="/src/assets/images/Arrow 1.svg" alt="">
+          <img class="hero-arrow" src="/src/assets/images/Arrow 1.svg" alt="" aria-hidden="true" />
 
-          <!-- Bottom -->
           <div class="hero-row hero-row-bottom">
             <div class="hero-text hero-text-left">
-              make a<br />
-              Task for it
+              make a<br />Task for it
             </div>
-
             <TaskCard :task="mockTask" class="hero-card hero-card-task" />
           </div>
-        </section>
+        </div>
       </figure>
-
     </div>
   </section>
 </template>
 
 <style scoped>
-
-
-:root {
-  --bg: #b9d3f6;
-  --card: #fff;
-  --muted: #222;
-}
-
 .home {
-  background: var(--bg);
+  width: 100%;
+  display: flex;
   justify-content: center;
-    display: flex;
 }
-
-html {
-  scroll-behavior: smooth;
-}
-
 
 .home__container {
-  max-width: 1200px;
+  width: 100%;
+  max-width: var(--container-max);
   display: grid;
-  grid-template-columns: 1fr 520px;
-  gap: 28px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
   align-items: center;
-  padding: 10px;
+  padding: 12px 0;
+}
+
+.home__left {
+  min-width: 0;
 }
 
 .home__title {
-  font-size: 46px;
-  line-height: 1.02;
+  font-size: clamp(2.1rem, 4.5vw, 3rem);
+  line-height: 1.08;
   font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 12px;
-  mix-blend-mode: normal;
-  text-shadow: 0 1px rgba(0, 0, 0, 0.02);
+  color: var(--white-color);
+  margin-bottom: 12px;
+  text-shadow: 0 1px 2px rgba(26, 34, 51, 0.12);
 }
 
 .home__with {
   font-weight: 500;
   display: block;
-  font-size: 36px;
-  color: #fff;
+  font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+  color: var(--white-color);
+  margin-top: 4px;
 }
 
 .home__brand {
   display: inline-block;
   font-weight: 800;
-  font-size: 48px;
-  color: var(--card);
-  padding: 6px 10px;
-  border-radius: 6px;
-  margin-top: 6px;
+  font-size: clamp(2.3rem, 5vw, 3.1rem);
+  color: var(--white-color);
+  margin-top: 4px;
 }
 
 .home__subtitle {
-  color: rgba(255, 255, 255, 0.95);
+  color: rgba(255, 255, 255, 0.96);
   font-weight: 600;
-  margin: 12px 0;
-  font-size: 42px;
+  margin: 14px 0 8px;
+  font-size: clamp(1.35rem, 3vw, 2.15rem);
+  line-height: 1.2;
 }
 
 .home__note {
-  margin: 18px 0;
-  color: rgba(255, 255, 255, 0.9);
+  margin: 12px 0 22px;
+  color: var(--text-dark);
   font-weight: 600;
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
 }
 
-/* CTA */
-.btn {
-  display: inline-block;
-  padding: 10px 18px;
+.cta-btn {
+  background: var(--secondary-color);
+  color: var(--white-color);
+  padding: 12px 22px;
+  min-height: 46px;
   border-radius: 10px;
-  text-decoration: none;
   font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
 }
 
-.btn--primary {
-  background: #2f5fa0;
-  color: #fff;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+.cta-btn:hover {
+  background: var(--secondary-hover);
 }
 
-/* Right: mockup */
-.mockup {
-  height: 470px;
-  width: 650px;
-  background: white;
-  padding: 18px;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+.home__right {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
 }
 
-.mockup__image {
-  scale: 1.4;
-  width: 70%;
-  height: auto;
-  display: block;
-  border-radius: 8px;
-}
-
-/* Responsive */
-@media (max-width: 980px) {
-  .home__container {
-    grid-template-columns: 1fr;
-    padding: 0 18px;
-  }
-
-  .home__title {
-    font-size: 36px;
-  }
-
-  .home__brand {
-    font-size: 36px;
-  }
-
-  .mockup {
-    order: -1;
-    justify-content: center;
-  }
-}
-
-/* HERO FIX */
 .hero {
-  padding: 15px;
-  border-radius: 32px;
-  background-color: var(--white-color);
+  width: 100%;
   max-width: 720px;
-  width: 1000px;
+  padding: clamp(16px, 2.5vw, 24px);
+  border-radius: 24px;
+  background-color: var(--surface-color);
+  box-shadow: var(--shadow-md);
 }
 
-/* Rows */
 .hero-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
 }
 
-/* Card constraints */
 .hero-card {
-  max-width: 542px;
-  transform: scale(0.95);
-  transform-origin: left center;
-  border: 1.5px solid black !important;
-
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 440px;
 }
 
 .hero-card-task {
-  transform-origin: right center;
-  border: 1.5px solid black !important;
-
+  border: 1.5px solid var(--text-dark);
+  border-radius: var(--radius-lg);
 }
-/* Text */
+
 .hero-text {
-  font-size: 40px;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
   font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
+  line-height: 1.12;
+  color: var(--text-dark);
+  flex-shrink: 0;
 }
 
 .hero-text-right {
-  margin-left: 24px;
+  text-align: left;
 }
 
 .hero-text-left {
-  margin-right: 24px;
+  text-align: right;
 }
 
-/* Arrow */
 .hero-arrow {
-  scale: 1.09;
   display: block;
-  margin-left: 166px;
-  width: 260px;
-  height: 120px;
+  margin: 8px auto;
+  width: clamp(110px, 34%, 210px);
+  height: auto;
+}
+
+@media (max-width: 1024px) {
+  .home__container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .home__left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    max-width: 660px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  .hero-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .hero-row-top {
+    flex-direction: column-reverse;
+  }
+
+  .hero-text {
+    text-align: center;
+  }
+
+  .hero-text br {
+    display: none;
+  }
+
+  .hero-card {
+    max-width: 100%;
+  }
+
+  .hero-arrow {
+    width: 120px;
+    margin: 6px auto;
+  }
 }
 </style>

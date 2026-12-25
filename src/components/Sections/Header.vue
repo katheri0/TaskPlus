@@ -10,24 +10,21 @@
         </ul>
       </nav>
       <div class="header__brand">
-        <a href="#Home"><img src="/src/assets/images/logo.svg" alt="TaskPlus logo" class="header__logo" /></a>
+        <a href="#Home" aria-label="TaskPlus Home">
+          <img src="/src/assets/images/Logo.svg" alt="TaskPlus logo" class="header__logo" />
+        </a>
       </div>
-
     </div>
   </header>
 </template>
 
 <script setup>
-
 </script>
 
 <style scoped>
-
-
-/* Header */
 .header {
   background: transparent;
-  padding: 18px 24px;
+  padding: 12px 0 20px;
 }
 
 .header__inner {
@@ -37,17 +34,18 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
 }
 
 .header__logo {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   border-radius: 999px;
   background: var(--white-color);
   padding: 8px;
   display: block;
+  box-shadow: var(--shadow-sm);
   transition: transform 0.2s ease;
 }
 
@@ -58,43 +56,65 @@
 .nav__list {
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
+  gap: 12px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .nav__link {
-  display: inline-block;
-  padding: 8px 24px;
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 20px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   color: var(--white-color);
   background: var(--accent-color);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08);
   font-weight: 600;
   font-size: 14px;
-  transition: opacity 0.2s ease, outline 0.2s ease;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .nav__link:hover {
-  opacity: 0.9;
+  background: var(--accent-hover);
 }
 
-.nav__link:focus-visible {
-  outline: 3px solid var(--text-dark);
-  outline-offset: 2px;
+.nav__link:active {
+  transform: translateY(1px);
 }
 
-/* Responsive */
 @media (max-width: 720px) {
+  .header {
+    padding: 4px 0 16px;
+  }
+
   .header__inner {
-    flex-direction: row;
-    gap: 12px;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .header__logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .header__nav {
+    width: 100%;
   }
 
   .nav__list {
-    gap: 10px;
-    overflow: auto;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nav__link {
+    padding: 8px 14px;
+    font-size: 13.5px;
   }
 }
 </style>

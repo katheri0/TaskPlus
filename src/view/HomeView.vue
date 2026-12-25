@@ -1,5 +1,4 @@
 <script setup>
-import { RouterLink } from 'vue-router';
 import Header from '../components/Sections/Header.vue';
 import Features from '../components/Sections/Features.vue';
 import developer from '@/components/Sections/developer.vue';
@@ -9,26 +8,29 @@ import Home from '@/components/Sections/Home.vue';
 </script>
 
 <template>
+  <div class="home-page">
     <Header />
-    <Home />
-    <br>
-
-    <Features />
-    <br>
-    <br>
-    <AboutUs />
-    <br>
-    <developer />
-    <br>
+    <main class="home-main">
+      <Home />
+      <Features />
+      <AboutUs />
+      <developer />
+    </main>
     <Footer />
+  </div>
 </template>
 
-
 <style scoped>
-.home-page{
-
+.home-page {
   min-height: 100vh;
-  background-color: var(--primary-color);
+  display: flex;
+  flex-direction: column;
 }
 
+.home-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
 </style>

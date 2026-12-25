@@ -1,95 +1,137 @@
 <script setup>
+import { MessageCircle, Github } from 'lucide-vue-next';
 </script>
 
 <template>
-    <div id="developer" class="container">
+    <section id="developer" class="developer-section">
         <div class="profileCard">
-
-            <h1 class="title">Developer</h1>
+            <h2 class="title">Developer</h2>
 
             <div class="contentGrid">
-
                 <!-- LEFT SIDE -->
                 <div class="skillsColumn">
-
-                    <!-- UX / UI -->
-                    <h2 class="sectionTitle">UX/UI Designer</h2>
+                    <h3 class="sectionTitle">UX/UI Designer</h3>
 
                     <div class="toolsLayout">
-                        <!-- BIG UX ICON -->
                         <div class="uxBox">
                             <img src="/src/assets/images/ux.png" class="uxIcon" alt="UX" />
                         </div>
 
-                        <!-- Figma + XD -->
                         <div class="smallIconsColumn">
                             <div class="smallItem">
-                                <img src="/src/assets/images/figma.png" class="smallIcon" alt="Figma" />
+                                <img src="/src/assets/images/Figma.png" class="smallIcon" alt="Figma" />
                                 <span>Figma</span>
                             </div>
 
                             <div class="smallItem">
-                                <img src="/src/assets/images/xd.png" class="smallIcon" alt="XD" />
+                                <img src="/src/assets/images/XD.png" class="smallIcon" alt="XD" />
                                 <span>XD</span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- FRONT-END -->
-                    <h2 class="sectionTitle">Front-end Developer</h2>
+                    <h3 class="sectionTitle">Front-end Developer</h3>
 
                     <div class="skillsIcons">
-                        <img src="/src/assets/images/Vue.js.png" class="skillIcon" alt="Vue" />
-                        <span>
-                            <img src="/src/assets/images/html.png" class="skillIcon" alt="HTML" />
-                            <img src="/src/assets/images/css.png" class="skillIcon" alt="CSS" />
-                            <img src="/src/assets/images/js.png" class="skillIcon" alt="JS" />
-                        </span>
+                        <img src="/src/assets/images/Vue.js.png" class="skillIcon" alt="Vue.js" />
+                        <img src="/src/assets/images/html.png" class="skillIcon" alt="HTML" />
+                        <img src="/src/assets/images/css.png" class="skillIcon" alt="CSS" />
+                        <img src="/src/assets/images/js.png" class="skillIcon" alt="JavaScript" />
                     </div>
-
-                </div> <!-- END LEFT COLUMN -->
-
+                </div>
 
                 <!-- RIGHT SIDE -->
                 <div class="previewColumn">
                     <div class="imageFrame">
-                        <img src="/src/assets/images/profileHole.png" class="profileImage" alt="Profile" />
+                        <img src="/src/assets/images/profileHole.png" class="profileImage" alt="Katheri Saleh profile" />
                     </div>
 
-                    <p class="profileName">katheri saleh</p>
+                    <p class="profileName">Katheri Saleh</p>
 
                     <div class="contactRow">
-                        <img class="whatsapp" src="/src/assets/images/whatsapp.svg" alt=""><span
-                            class="contactText">778484033</span>
-                        <img class="whatsapp" src="/src/assets/images/Github.svg" alt=""> <span
-                            class="github">@Katheri0</span>
+                        <span class="contactItem">
+                            <MessageCircle :size="18" :stroke-width="2" class="icon contactIcon" aria-hidden="true" />
+                            <span>778484033</span>
+                        </span>
+
+                        <a
+                            class="contactItem contactLink"
+                            href="https://github.com/katheri0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Github :size="18" :stroke-width="2" class="icon contactIcon" aria-hidden="true" />
+                            <span>@Katheri0</span>
+                        </a>
                     </div>
                 </div>
-
             </div>
         </div>
-    </div>
-
+    </section>
 </template>
 
-
 <style scoped>
-/* -------- LEFT SIDE (UX / FIGMA / XD) -------- */
-
-.toolsLayout {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 20px;
-    align-items: start;
+.developer-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
-/* BIG UX BOX */
+.profileCard {
+    width: 100%;
+    max-width: 950px;
+    background: var(--surface-color);
+    padding: clamp(24px, 4vw, 36px) clamp(18px, 4vw, 32px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.title {
+    text-align: center;
+    margin-bottom: clamp(20px, 3vw, 32px);
+    font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.contentGrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 36px);
+    align-items: center;
+}
+
+.skillsColumn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.sectionTitle {
+    color: var(--text-dark);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 8px;
+}
+
+.toolsLayout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
 .uxBox {
-    width: 120px;
-    height: 120px;
+    width: 104px;
+    height: 104px;
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .uxIcon {
@@ -98,112 +140,52 @@
     object-fit: contain;
 }
 
-/* RIGHT SMALL ICONS */
 .smallIconsColumn {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 }
 
 .smallItem {
     display: flex;
     align-items: center;
     gap: 10px;
-}
-
-span {
-    display: flex;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 600;
 }
 
 .smallIcon {
-    width: 40px;
-    height: 40px;
+    width: 36px;
+    height: 36px;
     object-fit: contain;
-}
-
-.smallItem span {
-    color: black;
-    font-size: 16px;
-}
-
-/* -------- GENERAL LAYOUT -------- */
-
-.container {
-    display: flex;
-    justify-content: center;
-    padding-top: 20px;
-}
-
-.profileCard {
-    margin: 20px;
-    width: 950px;
-    background: white;
-    padding: 24px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.title {
-    text-align: center;
-    margin-bottom: 22px;
-    font-size: 32px;
-    color: black;
-}
-
-.contentGrid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-}
-
-.skillsColumn {
-    padding-left: 20px;
-}
-
-.whatsapp {
-    width: 8%;
-    margin: 1px;
-}
-
-.github {
-    font-weight: 600;
-    width: 8%;
-    margin: 1px;
-}
-
-.sectionTitle {
-    color: black;
-    font-size: 25px;
-    font-weight: 700;
-    margin-top: 10px;
-    margin-bottom: 16px;
-    text-align: center;
+    flex-shrink: 0;
 }
 
 .skillsIcons {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
-    margin-top: 12px;
-    justify-content: space-evenly;
-
+    justify-content: center;
+    align-items: center;
 }
 
 .skillIcon {
-    width: 56px;
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
 }
-
-/* RIGHT SIDE */
 
 .previewColumn {
     display: flex;
     flex-direction: column;
     align-items: center;
+    min-width: 0;
 }
 
 .imageFrame {
-    border-radius: 14px;
-    width: 360px;
-    height: 360px;
+    width: min(100%, 280px);
+    aspect-ratio: 1;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -211,24 +193,66 @@ span {
 
 .profileImage {
     width: 100%;
+    height: 100%;
+    object-fit: cover;
     border-radius: 50%;
 }
 
 .profileName {
-    color: black;
+    color: var(--text-dark);
     font-size: 22px;
-    margin-top: 18px;
-    font-weight: 600;
-}
-
-span {
-    color: black;
+    margin-top: 16px;
+    font-weight: 700;
+    text-align: center;
 }
 
 .contactRow {
     display: flex;
-    gap: 10px;
-    margin-top: 14px;
-    font-size: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 12px;
+    font-size: 15.5px;
+}
+
+.contactItem {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+}
+
+.contactLink {
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: background-color 0.15s ease;
+}
+
+.contactLink:hover {
+    background-color: var(--surface-muted);
+    color: var(--secondary-color);
+}
+
+.contactIcon {
+    color: var(--secondary-color);
+}
+
+@media (max-width: 768px) {
+    .contentGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .previewColumn {
+        order: -1;
+    }
+
+    .imageFrame {
+        width: min(100%, 220px);
+    }
 }
 </style>

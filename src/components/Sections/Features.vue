@@ -1,33 +1,28 @@
 <script setup>
 import featurecomponent from '../featureComponent.vue';
 </script>
+
 <template>
-    <div id="features" class="warp">
+    <section id="features" class="warp">
         <div class="mockup">
             <featurecomponent />
         </div>
-    </div>
+    </section>
 </template>
 
 <style scoped>
-h1 {
-    text-align: center;
-    color: black;
-}
-
-.mockup {
-    margin: 20px;
-    min-height: 675px;
-    width: 100%;
-    max-width: 950px;
-    background: white;
-    padding: 18px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
 .warp {
     display: flex;
     justify-content: center;
+    width: 100%;
+}
+
+.mockup {
+    width: 100%;
+    max-width: 950px;
+    background: var(--surface-color);
+    padding: clamp(20px, 4vw, 36px) clamp(16px, 3vw, 28px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
 }
 </style>

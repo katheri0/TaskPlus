@@ -1,74 +1,83 @@
 <script setup>
-
 </script>
-<template>
-    <div  id="about-Us" class="warp">
-        <div class="mockup">
-            <h1>About</h1>
 
-            <div class="cardone-right">
-                <img alt="TaskPlus mockup" src="/src/assets/images/about-logo.svg" class="mockup__image" />
-                <span>
-                    <b>
-                    TaskPlus is a website to manage your Notes & Tasks and order them based on Statuses (Priority, Read, activeness)
-                    <br>
-                    <br>
-                    <br> 
-                    <br>
-                    This website was created by Katheri Saleh a front-end dev, this website is made with HTML CSS, JS & Vue.js
-                    (using localstorage to store the Notes/Tasks)
-                    </b>
-                </span>
+<template>
+    <section id="about-Us" class="warp">
+        <div class="mockup">
+            <h2>About</h2>
+
+            <div class="about-layout">
+                <img alt="TaskPlus logo illustration" src="/src/assets/images/about-logo.svg" class="mockup__image" />
+                <div class="about-text">
+                    <p>
+                        TaskPlus is a lightweight web app to manage your Notes &amp; Tasks and organize them based on statuses (priority, read state, and activeness).
+                    </p>
+                    <p>
+                        Created by Katheri Saleh, a front-end developer, using HTML, CSS, JavaScript, and Vue.js — with localStorage persistence for your Notes and Tasks.
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 </template>
 
 <style scoped>
-h1 {
-    text-align: center;
-    color: black;
-}
-
-span {
-    padding: 15px;
-    color: black;
-    font-size: 24px;
-}
-html {
-  scroll-behavior: smooth;
-}
-
-
-.mockup {
-    margin: 20px;
-    min-height: 550px;
-    width: 100%;
-    max-width: 950px;
-    background: white;
-    padding: 18px;
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-}
-
-.mockup__image {
-    width: 42%;
-    height: auto;
-    display: block;
-    border-radius: 8px;
-    padding: 10px;
-}
-
-.cardone-right {
-    display: flex;
-    justify-content: start;
-    padding-top: 5%;
-
-}
-
 .warp {
     display: flex;
     justify-content: center;
+    width: 100%;
+}
+
+.mockup {
+    width: 100%;
+    max-width: 950px;
+    background: var(--surface-color);
+    padding: clamp(24px, 4vw, 40px) clamp(18px, 4vw, 36px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+h2 {
+    text-align: center;
+    color: var(--text-dark);
+    font-size: clamp(1.75rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: clamp(20px, 3vw, 32px);
+}
+
+.about-layout {
+    display: flex;
     align-items: center;
+    gap: clamp(20px, 4vw, 40px);
+}
+
+.mockup__image {
+    width: clamp(180px, 36%, 320px);
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    color: var(--text-dark);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 600;
+    line-height: 1.55;
+    min-width: 0;
+}
+
+@media (max-width: 768px) {
+    .about-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mockup__image {
+        width: min(100%, 240px);
+    }
 }
 </style>
