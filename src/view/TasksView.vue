@@ -4,17 +4,28 @@ import TaskList from '@/components/Tasks/TaskList.vue';
 </script>
 
 <template>
-  <backBtn />
-  <main >
- <TaskList />
-  </main>
-
+  <div class="tasks-view-wrap">
+    <backBtn />
+    <main>
+      <TaskList />
+    </main>
+  </div>
 </template>
 
-
 <style scoped>
+.tasks-view-wrap {
+  max-width: 80rem;
+  margin-inline: auto;
+  width: 100%;
+}
 
 main {
-  padding-top: 60px !important;
+  padding-top: 24px;
+}
+
+@media (max-width: 640px) {
+  main {
+    padding-top: 18px;
+  }
 }
 </style>

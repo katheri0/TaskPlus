@@ -1,255 +1,352 @@
 <script setup>
-import { computed } from 'vue'
-import { useRoute } from 'vue-router'
-import { useNotesStore } from '@/stores/NotesStore'
+import { computed } from 'vue';
+import { useRoute, RouterLink } from 'vue-router';
+import { Pencil, BookOpen, Check, AlertCircle } from 'lucide-vue-next';
+import { useNotesStore } from '@/stores/NotesStore';
+import BackBtn from '@/components/backBtn.vue';
 
-const route = useRoute()
-const notesStore = useNotesStore()
+const route = useRoute();
+const notesStore = useNotesStore();
 
-const noteId = route.params.id;
-const note = computed(() =>
-  notesStore.getNoteById(noteId)
-)
+const noteId = computed(() => route.params.id);
+const note = computed(() => notesStore.getNoteById(noteId.value));
 </script>
 
-
 <template>
-  <section v-if="note" class="note-view">
-    <h1 class="note-title">
+  <div class="note-view-wrap">
+    <BackBtn />
 
-      <span class="pointy-name" v-if="!notesStore.isInlineNameEditing" @dblclick="notesStore.startInlineNameEdit(note.id)">
-        {{ note.name }}
-      </span>
-    <input
-      v-else
-      v-model="notesStore.editedInlineName.name"
-      class="note-title-editor"
-      type="text"
-      @keydown.enter.prevent="notesStore.saveInlineName()"
-      @keydown.esc.prevent="notesStore.cancelInlineNameEdit()"
-      @blur="notesStore.saveInlineName()"
-      autofocus
-    />
-      <span class="note-meta">
-        <span @click=" notesStore.toggleStatus(note.id)" :class="notesStore.getStatusClass(note.status)">
-          {{ note.status }}
-        </span>
+    <section v-if="note" class="note-view" :class="notesStore.getStatusClass(note.status)">
+      <header class="note-header">
+        <div class="note-title-area">
+          <template v-if="!notesStore.isInlineNameEditing">
+            <h1 class="note-title" @dblclick="notesStore.startInlineNameEdit(note.id)">
+              {{ note.name }}
+            </h1>
+            <button
+              type="button"
+              class="icon-btn title-edit-btn"
+              title="Rename note"
+              aria-label="Rename note"
+              @click="notesStore.startInlineNameEdit(note.id)"
+            >
+              <Pencil :size="16" :stroke-width="2" class="icon" aria-hidden="true" />
+            </button>
+          </template>
 
-        <span @click=" notesStore.togglPriorityeStatus(note.id)"
-          :class="notesStore.getPriorityClass(note.priorityStatus)">
-          {{ note.priorityStatus }}
-        </span>
-      </span>
-    </h1>
-    <div class="WR">
-      <div class="imgs">
-        <button class="btn" v-if="notesStore.isEditing" @click="notesStore.updateEditingNoteDescription()">Save</button>
-        <img v-if="!notesStore.isEditing" @click="notesStore.startEditingNoteDescription(note.id)"
-          src="/src/assets/images/edit.svg" alt="edit" />
-        <img @click="notesStore.stopEditingNoteDescription()" src="/src/assets/images/Book open.svg" alt="book" />
+          <input
+            v-else
+            v-model="notesStore.editedInlineName.name"
+            class="note-title-editor"
+            type="text"
+            aria-label="Edit note title"
+            @keydown.enter.prevent="notesStore.saveInlineName()"
+            @keydown.esc.prevent="notesStore.cancelInlineNameEdit()"
+            @blur="notesStore.saveInlineName()"
+            autofocus
+          />
+        </div>
+
+        <div class="note-meta">
+          <button
+            type="button"
+            class="chip"
+            :class="notesStore.getStatusClass(note.status)"
+            :title="`Reading status: ${note.status}. Click to change.`"
+            @click="notesStore.toggleStatus(note.id)"
+          >
+            {{ note.status }}
+          </button>
+
+          <button
+            type="button"
+            class="chip"
+            :class="notesStore.getPriorityClass(note.priorityStatus)"
+            :title="`Priority: ${note.priorityStatus}. Click to change.`"
+            @click="notesStore.togglPriorityeStatus(note.id)"
+          >
+            {{ note.priorityStatus }}
+          </button>
+        </div>
+      </header>
+
+      <div class="note-toolbar">
+        <button
+          v-if="notesStore.isEditing"
+          type="button"
+          class="btn save-btn"
+          @click="notesStore.updateEditingNoteDescription()"
+        >
+          <Check :size="17" :stroke-width="2.2" class="icon" aria-hidden="true" />
+          <span>Save</span>
+        </button>
+
+        <button
+          v-if="!notesStore.isEditing"
+          type="button"
+          class="toolbar-btn"
+          title="Edit note content"
+          aria-label="Edit note content"
+          @click="notesStore.startEditingNoteDescription(note.id)"
+        >
+          <Pencil :size="18" :stroke-width="2" class="icon" aria-hidden="true" />
+          <span>Edit</span>
+        </button>
+
+        <button
+          type="button"
+          class="toolbar-btn"
+          :class="{ active: !notesStore.isEditing }"
+          title="Reading mode"
+          aria-label="Switch to reading mode"
+          @click="notesStore.stopEditingNoteDescription()"
+        >
+          <BookOpen :size="18" :stroke-width="2" class="icon" aria-hidden="true" />
+          <span>Read</span>
+        </button>
       </div>
-    </div>
-    <article v-if="!notesStore.isEditing" class="note-content">
-      {{ note.description }}
-    </article>
-    <article v-else>
-      <textarea v-model="notesStore.editedNoteDescription.description" @input="$event.target.style.height = 'auto';
-      $event.target.style.height = $event.target.scrollHeight + 'px';" class="note-editor" />
-    </article>
-  </section>
 
-  <p v-else>
-    Note not found.
-  </p>
+      <article v-if="!notesStore.isEditing" class="note-content">
+        {{ note.description }}
+      </article>
+
+      <div v-else class="editor-wrap">
+        <textarea
+          v-model="notesStore.editedNoteDescription.description"
+          class="note-editor"
+          aria-label="Edit note content"
+          @input="$event.target.style.height = 'auto'; $event.target.style.height = $event.target.scrollHeight + 'px';"
+        ></textarea>
+      </div>
+    </section>
+
+    <div v-else class="not-found-note">
+      <AlertCircle :size="36" :stroke-width="1.8" class="icon" aria-hidden="true" />
+      <p>Note not found.</p>
+      <RouterLink to="/notes" class="btn primary">Back to Notes</RouterLink>
+    </div>
+  </div>
 </template>
 
-
 <style scoped>
-/* ===== Reading View ===== */
+.note-view-wrap {
+  max-width: 60rem;
+  margin-inline: auto;
+  width: 100%;
+}
 
 .note-view {
-  max-width: 100%;
-  padding: 32px 28px;
-  background-color: var(--white-color);
-  color: var(--black-color);
-  border-radius: 16px;
-   margin-top: 25px;
+  width: 100%;
+  padding: 28px 32px;
+  background-color: var(--surface-color);
+  color: var(--text-dark);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  border-top: 5px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  margin-top: 20px;
+}
 
+/* Status accent bar matching NoteCard */
+.note-view.Unread {
+  border-top-color: var(--status-unread-accent);
+  background-color: var(--surface-color);
+  color: var(--text-dark);
+}
+
+.note-view.Reading {
+  border-top-color: var(--status-reading-accent);
+  background-color: var(--surface-color);
+  color: var(--text-dark);
+}
+
+.note-view.Read {
+  border-top-color: var(--status-read-accent);
+  background-color: var(--surface-color);
+  color: var(--text-dark);
+}
+
+.note-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.note-title-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  min-width: 0;
 }
 
 .note-title {
-  display: flex;
-  justify-content: space-between;
-  font-size: 32px;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
   font-weight: 700;
-  line-height: 1.3;
-  margin-bottom: 16px;
+  line-height: 1.25;
+  color: var(--text-dark);
+  cursor: pointer;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
-.note-meta h1 {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 21px;
-  letter-spacing: 0em;
-  text-align: left;
-  display: flex;
-  justify-content: space-between;
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
   align-items: center;
-  white-space: nowrap;
-  gap: 10px;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--surface-muted);
+  color: var(--text-dark);
+}
+
+.note-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.note-meta .chip {
+  font-size: 13.5px;
+  padding: 6px 12px;
+  min-height: 34px;
+}
+
+.note-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background-color: #e6ecf5;
+  color: var(--text-dark);
+}
+
+.toolbar-btn.active {
+  background-color: var(--note-switch-bg);
+  color: var(--note-switch-text);
+  border-color: var(--note-switch-border);
+}
+
+.save-btn {
+  background-color: var(--note-primary-bg);
+  color: var(--note-primary-text);
+  font-weight: 700;
+  min-height: 38px;
+}
+
+.save-btn:hover {
+  background-color: var(--note-primary-hover);
 }
 
 .note-content {
   white-space: pre-wrap;
-  margin-top: 10px;
+  overflow-wrap: break-word;
+  margin-top: 16px;
   font-size: 1rem;
-  line-height: 1.7;
-  color: #222;
-  padding: 16px;
+  line-height: 1.75;
+  color: var(--text-dark);
+  padding: 12px 4px;
 }
 
-/* ===== Reused chip styles  ===== */
-
-.High-priority {
-  background-color: #D6D5FF;
-  color: #403DFF;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  margin: 10px;
-  cursor: pointer;
-}
-
-.Med-priority {
-  background-color: #FFF4C8;
-  color: #FFC23D;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  margin: 10px;
-  cursor: pointer;
-
-}
-
-.Low-priority {
-  background-color: #FFD5D5;
-  color: #FF3D3D;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  margin: 10px;
-  cursor: pointer;
-
-
-}
-
-.Unread {
-  background-color: #FFD5D5;
-  color: #FF3D3D;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  cursor: pointer;
-
-}
-
-.Reading {
-  background-color: #FFE299;
-  color: #FF7621;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  cursor: pointer;
-
-}
-
-.Read {
-  background-color: #D5FFD8;
-  color: #3DFF4A;
-  padding: 7px 10px;;
-  border-radius: 10px;
-  font-size: 17px;
-  cursor: pointer;
-
-}
-
-.WR {
-  padding-right: 40px;
-  border-radius: 8px;
-  display: flex;
-  justify-content: end;
-}
-
-.imgs {
-  display: flex;
-  gap: 12px;
-}
-
-.imgs img {
-  cursor: pointer;
-  padding: 6px;
-  border-radius: 6px;
-  transition: background-color 0.15s ease, transform 0.1s ease;
-}
-
-.imgs img:hover {
-  background-color: #e6e6e6;
-}
-
-.imgs img:active {
-  background-color: #dcdcdc;
-  transform: scale(0.95);
+.editor-wrap {
+  margin-top: 16px;
 }
 
 .note-editor {
   width: 100%;
-  min-height: 450px;
-
-  /* Typography parity */
+  min-height: 360px;
   font-family: inherit;
   font-size: 1rem;
-  line-height: 1.7;
-  color: #222;
-
-  /* Layout parity */
+  line-height: 1.75;
+  color: var(--text-dark);
   padding: 16px;
-  box-sizing: border-box;
-  width: 100%;
-
-  /* Remove textarea "UI-ness" */
-  border: none;
-  outline: none;
+  border: 1.5px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-muted);
   resize: vertical;
-  background: transparent;
-
-  /* Text behavior like article */
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
 
-.btn {
-  cursor: pointer;
-  margin: 8px;
+.note-editor:focus {
+  border-color: var(--note-switch-border);
+  background-color: var(--surface-color);
 }
 
 .note-title-editor {
   font: inherit;
-  font-weight: bold;
-  font-size: 2rem;
-  line-height: 1.2;
-  width: 60%;
-  border: none;
-  outline: none;
-  background: transparent;
-  padding: 0;
-  border-bottom: 2px solid #ddd;
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  line-height: 1.25;
+  width: 100%;
+  color: var(--text-dark);
+  background: var(--surface-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border-bottom: 2px solid var(--note-switch-border);
 }
 
-.note-title-editor:focus {
-  border-bottom-color: #999;
+.not-found-note {
+  background-color: var(--surface-color);
+  border-radius: var(--radius-lg);
+  padding: 48px 24px;
+  margin-top: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-secondary);
+  box-shadow: var(--shadow-md);
 }
-.pointy-name
-{
-  cursor: pointer;
+
+@media (max-width: 640px) {
+  .note-view {
+    padding: 20px 16px;
+  }
+
+  .note-editor {
+    min-height: 260px;
+    padding: 12px;
+  }
+
+  .note-toolbar {
+    justify-content: flex-start;
+  }
 }
 </style>

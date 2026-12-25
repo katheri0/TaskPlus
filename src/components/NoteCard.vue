@@ -1,170 +1,102 @@
 <script setup>
-
+import { Trash2, Pencil, Eye } from 'lucide-vue-next';
 </script>
 
 <template>
-    <div class="cont">
-        <div class="note-card">
-            <h3>
-                <span>
-                    Hosting & infrastructure
-                </span>
+    <div class="note-card Reading">
+        <div class="note-card__header">
+            <h3 class="note-card__title">Hosting &amp; infrastructure</h3>
 
-                <span>
-                    <span class=" Reading">
-                        <b>Reading</b>
-                    </span>
+            <div class="note-card__badges">
+                <span class="chip Reading">Reading</span>
+                <span class="chip High-priority">High priority</span>
+            </div>
+        </div>
 
-                    <span class="High-priority">
-                        <b>High-priority</b>
-                    </span>
-                </span>
-            </h3>
-            <p>
-                Designing websites with Figma allows you to design attractive and interactive interfaces with ease.
-                Figma is
-                a free online platform, providing ready-made design templates and tools that help design prototypes and
-                final website design. You can use Fijma to create a variety of designs that suit your needs, whether
-                it's
-                for a personal or business website......
-            </p>
+        <p class="note-card__description">
+            Define hosting, domain and infrastructure for the portfolio website. Keep setup notes and checklist links organized here...
+        </p>
 
-            <span>
-                <button class="Delete-btn">
-                    <b>Delete</b>
-                </button>
+        <div class="note-card__actions">
+            <button type="button" class="action-btn Delete-btn">
+                <Trash2 :size="14" :stroke-width="2" class="icon" aria-hidden="true" />
+                <span>Delete</span>
+            </button>
 
-                <button class="Edit-btn">
-                    <b>Edit</b>
-                </button>
-                <b class="view-btn">
-                    <a>View</a>
-                </b>
+            <button type="button" class="action-btn Edit-btn">
+                <Pencil :size="14" :stroke-width="2" class="icon" aria-hidden="true" />
+                <span>Edit</span>
+            </button>
+
+            <span class="action-btn View-btn">
+                <Eye :size="14" :stroke-width="2" class="icon" aria-hidden="true" />
+                <span>View</span>
             </span>
         </div>
     </div>
 </template>
+
 <style scoped>
-.cont {
-    display: flex;
-}
-
-.High-priority {
-    background-color: #D6D5FF;
-    color: #403DFF;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    cursor: pointer;
-
-}
-
-.Interconected-status {
-    background-color: #FFD5F2;
-    color: #FF3DE5;
-    padding: 4px 10px;
-    margin-left: 20px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    cursor: pointer;
-
-}
-
-.Edit-btn {
-    background-color: #D6D5FF;
-    color: #2F60C4;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    border: 2px solid #2F60C4;
-    cursor: pointer;
-}
-
-.Delete-btn {
-    background-color: #FFD5D5;
-    color: #FF3D3D;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    border: 2px solid #FF3D3D;
-    margin: 3px;
-    cursor: pointer;
-}
-
-.Reading {
-    background-color: #FFE299;
-    color: #FF7621;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    cursor: pointer;
-}
-
-.view-btn a {
-    background-color: #f7ff8b;
-    color: #e0d100;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    border: 2px solid #ccd000;
-    cursor: pointer;
-    margin: 3px;
-    text-decoration: none;
-}
-
 .note-card {
     display: flex;
     flex-direction: column;
-    background-color: var(--white-color);
-    color: var(--black-color);
-    padding: 20px;
-    border-radius: 24px;
-    position: relative;
-    width: 81%;
-    min-height: 185px;
-    border: 1.5px solid black;
-
-
+    background-color: var(--surface-color);
+    color: var(--text-dark);
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    border: 1.5px solid var(--text-dark);
+    border-top: 4px solid var(--status-reading-accent);
+    width: 100%;
+    min-width: 0;
 }
 
-.note-card h3 {
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 21px;
-    letter-spacing: 0em;
-    text-align: left;
+.note-card.Reading {
+    background-color: var(--surface-color);
+    color: var(--text-dark);
+}
+
+.note-card__header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    white-space: nowrap;
-    gap: 10px;
+    align-items: flex-start;
+    gap: 8px 10px;
 }
 
-.note-card h3>span:first-child {
-    overflow: hidden;
-    text-overflow: ellipsis;
+.note-card__title {
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+    flex: 1 1 140px;
+    min-width: 0;
 }
 
-.note-card h3>span:last-child {
+.note-card__badges {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    white-space: nowrap;
-    flex-shrink: 0;
 }
 
-.note-card p {
-    margin-top: 24px;
-    font-size: 16px;
+.note-card__description {
+    margin-top: 12px;
+    margin-bottom: 16px;
+    font-size: 13.5px;
     font-weight: 400;
-    line-height: 16px;
-    letter-spacing: 0em;
-    text-align: left;
-    margin-bottom: 7px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.note-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.action-btn {
+    min-height: 32px;
+    padding: 5px 10px;
+    font-size: 12.5px;
 }
 </style>
