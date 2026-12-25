@@ -1,54 +1,96 @@
 <script setup>
+import { Check } from 'lucide-vue-next';
 import { useTasksStore } from '@/stores/TasksStore';
-const tasksStore = useTasksStore()
-
+const tasksStore = useTasksStore();
 </script>
 
 <template>
-    <div class="add-task">
-        <h3>Edit a task</h3>
-        <br>
-        <label for="title">title*</label>
-        <input v-model="tasksStore.editedTask.name" type="text" placeholder="Enter a title..."><br />
-        <br>
-        <label for="description">description*</label>
-        <textarea  v-model="tasksStore.editedTask.description" rows="4" placeholder="Enter a description..." /><br />
-    <div class="btn-div">
-      <button @click="tasksStore.updateTask()" class="btn gray">
-        Save Changes
-      </button>
-    </div>
+    <div class="edit-task">
+        <h3>Edit task</h3>
+        <div class="field">
+            <label for="edit-task-title">Title*</label>
+            <input
+                id="edit-task-title"
+                v-model="tasksStore.editedTask.name"
+                type="text"
+                placeholder="Enter a title..."
+            />
+        </div>
+
+        <div class="field">
+            <label for="edit-task-description">Description*</label>
+            <textarea
+                id="edit-task-description"
+                v-model="tasksStore.editedTask.description"
+                rows="4"
+                placeholder="Enter a description..."
+            ></textarea>
+        </div>
+
+        <div class="btn-div">
+            <button type="button" @click="tasksStore.updateTask()" class="btn submit-btn">
+                <Check :size="18" :stroke-width="2.2" class="icon" aria-hidden="true" />
+                <span>Save Changes</span>
+            </button>
+        </div>
     </div>
 </template>
 
 <style scoped>
-.add-task {
-    margin-top: 30px;
-
+.edit-task {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
-.add-task input,
-.add-task textarea {
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.edit-task input,
+.edit-task textarea {
     width: 100%;
-    max-width: 100%;
-    margin-top: 12px;
-    padding: 5px;
-    border: 2px solid #97a1b4;
-    border-radius: 8px;
-
+    padding: 10px 12px;
+    border: 1.5px solid var(--border-input);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    color: var(--text-dark);
+    background-color: var(--surface-color);
+    resize: vertical;
+    transition: border-color 0.15s ease;
 }
 
-.add-task button {
-    width: 247px;
-    margin-top: 12px;
-    background-color: #375E9D;
-    color: white;
-    font-size: 20px;
+.edit-task input:focus,
+.edit-task textarea:focus {
+    border-color: var(--secondary-color);
+}
+
+.submit-btn {
+    width: 100%;
+    max-width: 247px;
+    min-height: 44px;
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.submit-btn:hover {
+    background-color: var(--secondary-hover);
 }
 
 .btn-div {
     display: flex;
     align-items: center;
     justify-content: center;
+    margin-top: 4px;
 }
 </style>

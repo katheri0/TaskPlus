@@ -1,17 +1,22 @@
+<script setup>
+import { ArrowDown } from 'lucide-vue-next';
+</script>
+
 <template>
-    <section class="feature-overview">
-        <h1 class="feature-title">Features</h1>
-        <h2 class="cen">Easy Fast And Reactive Note/Task Manager</h2>
+    <div class="feature-overview">
+        <h2 class="feature-title">Features</h2>
+        <p class="feature-subtitle">Easy, Fast and Reactive Note/Task Manager</p>
 
         <div class="feature-grid">
             <!-- Task Status -->
             <article class="feature-card">
                 <div class="status-group">
-                    <span class="status-badge status-active">Active</span>
-                    <span class="status-badge status-inactive">Inactive</span>
+                    <span class="status-badge Active">Active</span>
+                    <span class="status-badge Inactive">Inactive</span>
                 </div>
-                <div class="cen"><img src="/src/assets/images/Arrow-L-down.svg" alt=""></div>
-
+                <div class="arrow-wrap" aria-hidden="true">
+                    <ArrowDown :size="28" :stroke-width="2" class="icon arrow-icon" />
+                </div>
                 <p class="feature-description">
                     <strong>Task Status</strong><br />
                     Track task activation
@@ -21,12 +26,13 @@
             <!-- Priority Status -->
             <article class="feature-card">
                 <div class="status-group">
-                    <span class="status-badge status-high">High priority</span>
-                    <span class="status-badge status-medium">Med priority</span>
-                    <span class="status-badge status-low">Low priority</span>
+                    <span class="status-badge High-priority">High priority</span>
+                    <span class="status-badge Med-priority">Med priority</span>
+                    <span class="status-badge Low-priority">Low priority</span>
                 </div>
-                <div class="cen"><img src="/src/assets/images/Arrow-down.svg" alt=""></div>
-
+                <div class="arrow-wrap" aria-hidden="true">
+                    <ArrowDown :size="28" :stroke-width="2" class="icon arrow-icon" />
+                </div>
                 <p class="feature-description">
                     <strong>Task/Note Priority Status</strong><br />
                     Track notes and tasks by priority
@@ -36,12 +42,13 @@
             <!-- Read Status -->
             <article class="feature-card">
                 <div class="status-group">
-                    <span class="status-badge status-read">Read</span>
-                    <span class="status-badge status-reading">Reading</span>
-                    <span class="status-badge status-unread">Unread</span>
+                    <span class="status-badge Read">Read</span>
+                    <span class="status-badge Reading">Reading</span>
+                    <span class="status-badge Unread">Unread</span>
                 </div>
-                <div class="cen"><img src="/src/assets/images/Arrow-down.svg" alt=""></div>
-
+                <div class="arrow-wrap" aria-hidden="true">
+                    <ArrowDown :size="28" :stroke-width="2" class="icon arrow-icon" />
+                </div>
                 <p class="feature-description">
                     <strong>Note Read Status</strong><br />
                     Track notes by read state
@@ -52,146 +59,133 @@
         <!-- Future Feature -->
         <div class="feat-cen">
             <section class="future-feature">
-                <strong class="S-feature">Future Feature</strong><br />
+                <strong class="S-feature">Future Feature</strong>
                 <span class="status-badge status-interconnected">Interconnected</span>
                 <p class="future-description">
-                    Notes interconnecting with tasks, 
-                    knowing exactly which  note connect to which task 
+                    Notes interconnecting with tasks, knowing exactly which note connects to which task.
                 </p>
             </section>
         </div>
-    </section>
+    </div>
 </template>
 
 <style scoped>
-/* Layout */
 .feature-overview {
+    width: 100%;
     max-width: 1100px;
     margin: 0 auto;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .feature-title {
     text-align: center;
-    font-size: 2.2rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.2rem);
     font-weight: 700;
-    margin-bottom: 2.5rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
 }
 
-/* Grid */
+.feature-subtitle {
+    text-align: center;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 28px;
+}
+
 .feature-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
 }
 
-/* Card */
 .feature-card {
-    background-color: #ffffff;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-subtle);
     border-radius: 14px;
-    padding: 1.8rem 1.4rem;
-    box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.13);
+    padding: 22px 18px;
+    box-shadow: var(--shadow-sm);
     text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* Status grouping */
 .status-group {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 6px;
+    width: 100%;
+    max-width: 220px;
 }
 
-/* Badges */
 .status-badge {
-    padding: 0.45rem 0.9rem;
+    padding: 7px 14px;
     border-radius: 10px;
-    font-weight: 900;
-}
-
-/* Semantic colors */
-.status-active {
-    background-color: #D5FFD8;
-    color: #3DFF4A;
-}
-
-.status-inactive {
-    background-color: #FFD5D5;
-    color: #FF3D3D;
-}
-
-.status-high {
-    background-color: #D6D5FF;
-    color: #403DFF;
-}
-
-.status-medium {
-    background-color: #fff1c1;
-    color: #f5a623;
-}
-
-.status-low {
-    background-color: #FFD5D5;
-    color: #FF3D3D;
-}
-
-.status-read {
-    background-color: #D5FFD8;
-    color: #3DFF4A;
-}
-
-.status-reading {
-    background-color: #FFE299;
-    color: #FF7621;
-}
-
-.status-unread {
-    background-color: #FFD5D5;
-    color: #FF3D3D;
-}
-
-/* Text */
-.feature-description {
-    font-size: 0.95rem;
-    line-height: 1.4;
-    color: #222;
-}
-/* Future feature */
-.future-feature {
-    margin-top: 2rem;
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 2rem;
-    text-align: center;
-    box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.13);
-    width: 700px;
-}
-
-.status-interconnected {
-    background-color: #FFD5F2;
-    color: #FF3DE5;
-    margin-bottom: 1rem;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1px solid transparent;
     display: inline-block;
-    border-radius: 10px;
-
+    text-align: center;
 }
 
-.S-feature {
-    font-size: 23px;
-
-}
-
-.future-description {
-    margin-top: 0.8rem;
-    font-size: 1rem;
-}
-
-.cen {
+.arrow-wrap {
+    margin: 14px 0;
+    margin-top: auto;
+    padding-top: 14px;
     display: flex;
     justify-content: center;
+}
+
+.arrow-icon {
+    color: var(--text-muted);
+}
+
+.feature-description {
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+.feature-description strong {
+    color: var(--text-dark);
 }
 
 .feat-cen {
     display: flex;
     justify-content: center;
+    margin-top: 24px;
+}
+
+.future-feature {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    width: 100%;
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-interconnected {
+    background-color: var(--status-interconnected-bg);
+    color: var(--status-interconnected-text);
+    border-color: var(--status-interconnected-border);
+}
+
+.S-feature {
+    font-size: 20px;
+    color: var(--text-dark);
+}
+
+.future-description {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 520px;
 }
 </style>

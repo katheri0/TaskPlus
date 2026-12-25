@@ -1,48 +1,63 @@
 <script setup>
-import { useRoute } from 'vue-router';
-const route = useRoute()
+import { useRoute, RouterLink } from 'vue-router';
+import { StickyNote, CheckSquare } from 'lucide-vue-next';
+
+const route = useRoute();
 </script>
 
 <template>
-    <div v-if="route.name.match('tasks')">
-        <a class="note-btn" href="/notes">
-            <b>Notes</b>
-        </a>
+    <div v-if="route.name && String(route.name).includes('tasks')" class="switch-wrap">
+        <RouterLink class="switch-btn note-btn" to="/notes">
+            <StickyNote :size="16" :stroke-width="2" class="icon" aria-hidden="true" />
+            <span>Switch to Notes</span>
+        </RouterLink>
     </div>
-    <div v-if="route.name.match('notes')">
-        <a class="task-btn" href="/tasks">
-            <b>Tasks</b>
-        </a>
+    <div v-else-if="route.name && String(route.name).includes('notes')" class="switch-wrap">
+        <RouterLink class="switch-btn task-btn" to="/tasks">
+            <CheckSquare :size="16" :stroke-width="2" class="icon" aria-hidden="true" />
+            <span>Switch to Tasks</span>
+        </RouterLink>
     </div>
 </template>
 
 <style scoped>
-.note-btn {
-    background-color: #FFE45E;
-    color: #FF6392;
-    padding: 4px 10px;
+.switch-wrap {
+    display: inline-flex;
+}
+
+.switch-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 14px;
     border-radius: 10px;
     font-size: 14px;
-    display: inline-block;
-    border: 2px solid #D3BD53;
-    margin: 3px;
-    cursor: pointer;
+    font-weight: 700;
     text-align: center;
     text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
 
+.switch-btn:hover {
+    filter: brightness(0.96);
+}
+
+.switch-btn:active {
+    transform: scale(0.98);
+}
+
+.note-btn {
+    background-color: var(--note-switch-bg);
+    color: var(--note-switch-text);
+    border: 1.5px solid var(--note-switch-border);
 }
 
 .task-btn {
-    background-color: #D6D5FF;
-    color: #3874D4;
-    padding: 4px 10px;
-    border-radius: 10px;
-    font-size: 14px;
-    display: inline-block;
-    border: 2px solid #2F60C4;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-
+    background-color: var(--task-switch-bg);
+    color: var(--task-switch-text);
+    border: 1.5px solid var(--task-switch-border);
 }
 </style>

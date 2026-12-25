@@ -2,15 +2,13 @@
 import ModulCloseBtn from './ModulCloseBtn.vue';
 import { useModulStore } from '@/stores/ModulStore';
 const ModulStore = useModulStore();
-
 </script>
-<template>
-    <div class="modal-wrapper" tabindex="-1">
-        <div class="inner">
 
+<template>
+    <div class="modal-wrapper" tabindex="-1" role="dialog" aria-modal="true" @click.self="ModulStore.closeModule()">
+        <div class="inner">
             <ModulCloseBtn @click="ModulStore.closeModule()" />
             <slot></slot>
-
         </div>
     </div>
 </template>
@@ -18,79 +16,52 @@ const ModulStore = useModulStore();
 <style scoped lang="scss">
 .modal-wrapper {
     position: fixed;
-    left: 0;
-    top: 0;
+    inset: 0;
     z-index: 500;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(0, 0, 0, 0.2);
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.45);
     display: grid;
     place-items: center;
-    color: #000;
+    color: var(--text-dark);
+    overflow-y: auto;
 }
 
 .modal-wrapper .inner {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
+    background-color: var(--surface-color);
+    padding: 28px 30px;
+    border-radius: var(--radius-lg);
     display: flex;
     flex-direction: column;
     position: relative;
-    max-width: 600px;
-    width: 90%;
+    max-width: 560px;
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
 }
 
-.modal-wrapper .inner h3 {
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 21px;
-    margin-bottom: 20px;
-}
-
-.modal-wrapper .inner .close-btn {
+.modal-wrapper .inner :deep(.close-btn) {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    cursor: pointer;
-    background-color: #fff;
+    top: 14px;
+    right: 14px;
 }
 
-.modal-wrapper .inner .form {
-    display: flex;
-    flex-direction: column;
-    max-width: 100%;
+.modal-wrapper .inner :deep(h3) {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding-right: 40px;
+    color: var(--text-dark);
 }
 
-.modal-wrapper .inner .form label {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0em;
-    text-align: left;
-}
+@media (max-width: 640px) {
+    .modal-wrapper {
+        padding: 12px;
+    }
 
-.modal-wrapper .inner .form input,
-.modal-wrapper .inner .form select,
-.modal-wrapper .inner .form textarea {
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 16px;
-    letter-spacing: 0em;
-    text-align: left;
-    border: 1px solid #C2C2C2;
-    border-radius: 4px;
-    padding: 8px 12px;
-    margin-top: 5px;
-}
-
-.modal-wrapper .inner .form input::placeholder,
-.modal-wrapper .inner .form select::placeholder,
-.modal-wrapper .inner .form textarea::placeholder {
-    color: #A6A6A6;
-}
-
-.modal-wrapper .inner .form .btn {
-    width: fit-content;
-    padding-inline: 23px;
+    .modal-wrapper .inner {
+        padding: 22px 18px;
+        border-radius: var(--radius-md);
+    }
 }
 </style>

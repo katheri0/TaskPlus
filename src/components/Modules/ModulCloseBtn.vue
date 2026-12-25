@@ -1,12 +1,29 @@
 <script setup>
+import { X } from 'lucide-vue-next';
 </script>
+
 <template>
-    <button class="close-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 256 256">
-            <path fill="currentColor"
-                d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128L47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.52a12 12 0 0 1 17 17L145 128Z" />
-        </svg>
+    <button type="button" class="close-btn" aria-label="Close modal">
+        <X :size="20" :stroke-width="2" class="icon" aria-hidden="true" />
     </button>
 </template>
+
 <style scoped>
+.close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.close-btn:hover {
+    background-color: var(--surface-muted);
+    color: var(--text-dark);
+}
 </style>
